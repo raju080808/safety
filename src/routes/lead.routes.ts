@@ -1,0 +1,11 @@
+import express from 'express';
+import { createLead } from '../controllers/leadsControllers/lead.create.controller.ts';
+import { findLeadDetails } from '../controllers/leadsControllers/leadDeatails.controller.ts';
+import { updateLeadDetails } from '../controllers/leadsControllers/updateLeadDeatails.controller.ts';
+import { getAllByType } from '../controllers/getALLBymodelName.ts';
+const router=express.Router();
+router.post("/lead/save",createLead);
+router.get("/lead/details/:id", findLeadDetails);
+router.patch("/lead/update/:id",updateLeadDetails);
+router.get("/all/leads/details/:type",getAllByType);
+export default router;

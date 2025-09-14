@@ -1,0 +1,11 @@
+import express from 'express';
+import { createAssociate } from '../controllers/associateControllers/createAssociate.ts';
+import { findAssociateDetails } from '../controllers/associateControllers/associateDetails.controller.ts';
+import { updateAssociateDetails } from '../controllers/associateControllers/updateAssociate.controller.ts';
+import { getAllByType } from '../controllers/getALLBymodelName.ts';
+const router=express.Router();
+router.post("/associate/save",createAssociate);
+router.get("/associate/details/:id", findAssociateDetails);
+router.patch("/associate/update/:id",updateAssociateDetails);
+router.get("/all/associates/details/:type",getAllByType);
+export default router;

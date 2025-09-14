@@ -1,0 +1,11 @@
+import express from 'express';
+import { getAllByType } from '../controllers/getALLBymodelName.ts';
+import { createBooking } from '../controllers/booking.controller.ts/createBooking.controller.ts';
+import { findBookingDetails } from '../controllers/booking.controller.ts/bookingDetails.controller.ts';
+import { updateBookingDetails } from '../controllers/booking.controller.ts/updateBooking.controller.ts';
+const router=express.Router();
+router.post("/booking/save",createBooking);
+router.get("/booking/details/:id", findBookingDetails);
+router.patch("/booking/update/:id",updateBookingDetails);
+router.get("/all/bookings/details/:type",getAllByType);
+export default router;

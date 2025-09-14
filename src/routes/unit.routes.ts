@@ -1,0 +1,11 @@
+import express from 'express';
+import { createUnit } from '../controllers/unitControolers/createUnit.controller.ts';
+import { findUnit } from '../controllers/unitControolers/unitDetails.controller.ts';
+import { updateUnitDetails } from '../controllers/unitControolers/updateUnit.controller.ts';
+import { getAllByType } from '../controllers/getALLBymodelName.ts';
+const router=express.Router();
+router.post("/unit/save",createUnit);
+router.get("/unit/details/:id", findUnit);
+router.patch("/unit/update/:id",updateUnitDetails);
+router.get("/all/units/details/:type",getAllByType);
+export default router;
